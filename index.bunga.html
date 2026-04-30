@@ -1,0 +1,170 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+#app{min-height:100vh;width:100%;background:linear-gradient(160deg,#fdf6f0 0%,#fde8f0 55%,#f0e8fd 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;font-family:'Lato',sans-serif;position:relative;overflow:hidden}
+.screen{display:none;width:100%;max-width:360px;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+.petal{position:absolute;pointer-events:none;animation:fall linear infinite;opacity:0.45}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}10%{opacity:0.45}90%{opacity:0.2}100%{transform:translateY(110vh) rotate(400deg);opacity:0}}
+/* ENV */
+.env-wrap{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1.4rem;animation:bob 3s ease-in-out infinite;user-select:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.env-wrap:active svg.esvg{transform:scale(0.96)}
+svg.esvg{filter:drop-shadow(0 6px 18px rgba(180,100,130,0.22));transition:transform 0.15s}
+.hint{font-size:13px;color:#b08090;letter-spacing:0.09em;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes flyaway{0%{transform:translateY(0) scale(1);opacity:1}60%{transform:translateY(-18px) scale(1.08);opacity:0.7}100%{transform:translateY(-70px) scale(0.4);opacity:0}}
+.env-wrap.go{animation:flyaway 0.65s ease forwards}
+/* BOUQUET */
+.stage{position:relative;width:300px;height:440px}
+.wrap-svg{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity 0.5s}
+.fi{position:absolute;opacity:0;transform:scale(0) rotate(-15deg);transition:opacity 0.55s,transform 0.55s cubic-bezier(0.34,1.56,0.64,1);line-height:1}
+.fi.vis{opacity:1;transform:scale(1) rotate(0deg)}
+.blabel{position:absolute;top:8px;right:4px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#c07090;opacity:0;transition:opacity 1s 0.4s;text-align:right;line-height:1.5}
+.ntag{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;color:#a08090;letter-spacing:0.06em;opacity:0;transition:opacity 0.4s;text-transform:uppercase}
+/* CARD */
+@keyframes cardIn{from{opacity:0;transform:translateY(36px) scale(0.82)}to{opacity:1;transform:none}}
+.card-anim{animation:cardIn 0.75s cubic-bezier(0.34,1.56,0.64,1) both}
+.gcard{background:#fff;border-radius:20px;padding:1.75rem 1.5rem;box-shadow:0 6px 32px rgba(180,120,140,0.18);width:100%;max-width:320px;text-align:center;position:relative;overflow:hidden}
+.gcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f9a8c9,#d4a8f9,#a8d4f9)}
+.c-to{font-size:11px;letter-spacing:0.12em;color:#b090a0;text-transform:uppercase;margin-bottom:4px}
+.c-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:#7a4060;margin-bottom:1.1rem}
+.c-frow{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;font-size:24px;margin-bottom:1.1rem}
+.c-frow span{display:inline-block;animation:spinIn 0.45s ease both}
+@keyframes spinIn{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.c-msg{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#5a3050;line-height:1.75;margin-bottom:1.1rem}
+.c-from{font-size:11px;letter-spacing:0.1em;color:#b090a0;text-transform:uppercase;margin-bottom:3px}
+.c-fromname{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#9060a0}
+.btn-r{margin-top:1.4rem;padding:13px 30px;border-radius:50px;border:1.5px solid #d4a8c8;background:transparent;color:#9060a0;font-family:'Lato',sans-serif;font-size:13px;letter-spacing:0.08em;cursor:pointer;transition:background 0.2s,transform 0.15s;-webkit-appearance:none}
+.btn-r:active{background:#fde8f5;transform:scale(0.97)}
+</style>
+
+<div id="app">
+  <div id="petals"></div>
+
+  <div id="s1" class="screen active">
+    <div class="env-wrap" id="envBtn" onclick="doOpen()">
+      <svg class="esvg" width="180" height="148" viewBox="0 0 200 160">
+        <rect x="10" y="30" width="180" height="120" rx="8" fill="#fdf0f5" stroke="#e8c0d0" stroke-width="1.5"/>
+        <polygon points="10,30 100,95 190,30" fill="#f5e0ea" stroke="#e8c0d0" stroke-width="1"/>
+        <polygon points="10,30 100,75 190,30 190,28 100,70 10,28" fill="#fde8f2" stroke="#e0b0c8" stroke-width="0.8"/>
+        <text x="100" y="132" text-anchor="middle" font-size="30">💐</text>
+        <text x="83" y="66" text-anchor="middle" font-size="13">🌸</text>
+        <text x="100" y="69" text-anchor="middle" font-size="11">🌿</text>
+        <text x="117" y="66" text-anchor="middle" font-size="13">🌷</text>
+      </svg>
+      <p class="hint">✦ ketuk untuk membuka ✦</p>
+    </div>
+  </div>
+
+  <div id="s2" class="screen">
+    <div class="stage" id="stage">
+      <div class="blabel" id="blabel">Untukmu,<br>dengan sepenuh hati 🌿</div>
+      <svg class="wrap-svg" id="wsvg" viewBox="0 0 90 180" width="90" height="180">
+        <polygon points="45,0 82,180 8,180" fill="#d4b896" opacity="0.72"/>
+        <defs><pattern id="wp" width="9" height="9" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="9" y2="9" stroke="#c4a880" stroke-width="0.5"/></pattern></defs>
+        <polygon points="45,0 82,180 8,180" fill="url(#wp)" opacity="0.38"/>
+        <line x1="45" y1="0" x2="45" y2="180" stroke="#c4a880" stroke-width="1" opacity="0.45"/>
+        <text x="45" y="145" text-anchor="middle" font-size="16" fill="#a08060">🎀</text>
+      </svg>
+      <!-- 18 bunga, disusun simetris di center x=130 (stage 300px) -->
+      <!-- Row 1 -->
+      <div class="fi" id="f0"  style="bottom:190px;left:108px;font-size:46px">🌹</div>
+      <div class="fi" id="f1"  style="bottom:196px;left:64px;font-size:42px">🌸</div>
+      <div class="fi" id="f2"  style="bottom:194px;left:152px;font-size:42px">🌷</div>
+      <!-- Row 2 -->
+      <div class="fi" id="f3"  style="bottom:228px;left:85px;font-size:40px">🌼</div>
+      <div class="fi" id="f4"  style="bottom:226px;left:132px;font-size:38px">🌺</div>
+      <div class="fi" id="f5"  style="bottom:230px;left:44px;font-size:36px">🌻</div>
+      <div class="fi" id="f6"  style="bottom:228px;left:174px;font-size:36px">💮</div>
+      <!-- Row 3 -->
+      <div class="fi" id="f7"  style="bottom:262px;left:108px;font-size:38px">🪷</div>
+      <div class="fi" id="f8"  style="bottom:259px;left:68px;font-size:34px">🌸</div>
+      <div class="fi" id="f9"  style="bottom:259px;left:150px;font-size:34px">🌺</div>
+      <div class="fi" id="f10" style="bottom:264px;left:30px;font-size:32px">🌷</div>
+      <!-- Row 4 -->
+      <div class="fi" id="f11" style="bottom:292px;left:118px;font-size:34px">🌼</div>
+      <div class="fi" id="f12" style="bottom:290px;left:80px;font-size:32px">🌹</div>
+      <div class="fi" id="f13" style="bottom:290px;left:158px;font-size:32px">🌾</div>
+      <div class="fi" id="f14" style="bottom:294px;left:45px;font-size:30px">🍃</div>
+      <!-- Row 5 -->
+      <div class="fi" id="f15" style="bottom:320px;left:108px;font-size:32px">🌸</div>
+      <div class="fi" id="f16" style="bottom:317px;left:74px;font-size:28px">🌿</div>
+      <div class="fi" id="f17" style="bottom:317px;left:148px;font-size:28px">🌱</div>
+
+      <div class="ntag" id="ntag"></div>
+    </div>
+  </div>
+
+  <div id="s3" class="screen card-anim">
+    <div class="gcard">
+      <div class="c-to">Untuk</div>
+      <div class="c-name">Kamu 🌸</div>
+      <div class="c-frow" id="frow"></div>
+      <div class="c-msg">"Semoga hari-harimu selalu seindah bunga yang mekar di musim semi — penuh warna, harum, dan penuh kebahagiaan."</div>
+      <div class="c-from">Dari</div>
+      <div class="c-fromname">Virzian 💌</div>
+    </div>
+    <button class="btn-r" onclick="restart()">↺ Kirim lagi</button>
+  </div>
+</div>
+
+<script>
+const names=['Mawar Merah 🌹','Sakura 🌸','Tulip 🌷','Daisy 🌼','Bunga Sepatu 🌺','Sunflower 🌻','Lotus 💮','Teratai 🪷','Sakura Pink 🌸','Bunga Api 🌺','Tulip Ungu 🌷','Kamboja 🌼','Mawar Rose 🌹','Padi 🌾','Daun Segar 🍃','Sakura Putih 🌸','Dedaunan 🌿','Tunas Hijau 🌱'];
+const cardFlowers=['🌹','🌸','🌷','🌼','🌺','🌻','💮','🪷'];
+
+function makePetals(){
+  const c=document.getElementById('petals');
+  const p=['🌸','🌺','🌷','💮','🍃','🌼'];
+  for(let i=0;i<10;i++){
+    const el=document.createElement('div');
+    el.className='petal';
+    el.textContent=p[i%p.length];
+    el.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*10)+'px;animation-duration:'+(5+Math.random()*6)+'s;animation-delay:'+(Math.random()*10)+'s';
+    c.appendChild(el);
+  }
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function doOpen(){
+  const b=document.getElementById('envBtn');
+  b.classList.add('go');
+  setTimeout(()=>{show('s2');setTimeout(revealBouquet,250)},660);
+}
+
+function revealBouquet(){
+  document.getElementById('wsvg').style.opacity='1';
+  const nt=document.getElementById('ntag');
+  for(let i=0;i<18;i++){
+    (idx=>{
+      setTimeout(()=>{
+        document.getElementById('f'+idx).classList.add('vis');
+        nt.style.opacity='1';nt.textContent=names[idx];
+        setTimeout(()=>{nt.style.opacity='0'},550);
+      },idx*260);
+    })(i);
+  }
+  setTimeout(()=>{document.getElementById('blabel').style.opacity='1'},500);
+  setTimeout(()=>{buildCard();show('s3')},18*260+1100);
+}
+
+function buildCard(){
+  const r=document.getElementById('frow');r.innerHTML='';
+  cardFlowers.forEach((f,i)=>{
+    const s=document.createElement('span');
+    s.textContent=f;s.style.animationDelay=(0.55+i*0.13)+'s';
+    r.appendChild(s);
+  });
+}
+
+function restart(){
+  for(let i=0;i<18;i++) document.getElementById('f'+i).classList.remove('vis');
+  document.getElementById('wsvg').style.opacity='0';
+  document.getElementById('blabel').style.opacity='0';
+  document.getElementById('envBtn').classList.remove('go');
+  show('s1');
+}
+
+makePetals();
+</script>
